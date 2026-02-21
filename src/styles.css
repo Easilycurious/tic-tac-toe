@@ -1,0 +1,141 @@
+/* ===== 全局重置 ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #f4f6f8, #e9ecef);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ===== 整体容器 ===== */
+.game {
+  display: flex;
+  gap: 50px;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  align-items: flex-start;
+}
+
+/* ===== 棋盘区域 ===== */
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 棋盘 */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 90px);
+  grid-template-rows: repeat(3, 90px);
+  gap: 10px;
+}
+
+/* 单个格子 */
+.square {
+  background: #f8f9fa;
+  border: none;
+  border-radius: 16px;
+  font-size: 36px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #000;
+}
+
+.square:hover {
+  background: #e9ecef;
+  transform: scale(1.05);
+}
+
+/* 胜利格子 */
+.winning {
+  background-color: #ffe066 !important;
+  color: #d9480f;
+}
+
+/* ===== 状态文字 ===== */
+.status {
+  margin-bottom: 25px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #343a40;
+}
+
+/* ===== 右侧信息区域 ===== */
+.game-info {
+  min-width: 220px;
+}
+
+/* 步骤列表 */
+.game-info ol {
+  padding-left: 20px;
+  margin-top: 15px;
+}
+
+.game-info li {
+  margin-bottom: 10px;
+}
+
+/* ===== 按钮统一风格 ===== */
+button {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #4dabf7;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #339af0;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* 当前所在步数高亮 */
+.game-info li:last-child {
+  font-weight: bold;
+  color: #495057;
+}
+
+/* ===== 移动端适配 ===== */
+@media (max-width: 768px) {
+  .game {
+    flex-direction: column;
+    align-items: center;
+    padding: 25px;
+  }
+
+  .board {
+    grid-template-columns: repeat(3, 70px);
+    grid-template-rows: repeat(3, 70px);
+  }
+
+  .square {
+    font-size: 28px;
+  }
+
+  .game-info {
+    margin-top: 30px;
+    text-align: center;
+  }
+}
